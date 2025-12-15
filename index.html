@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alexandra 💫 Un Día Especial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4a574;
+            --gold-light: #e8c4a1;
+            --gold-dark: #b88a5d;
+            --cream: #fef9f3;
+            --cream-dark: #f4e4d7;
+            --rose: #f4a7b9;
+            --rose-dark: #e88ba0;
+            --lavender: #c8b6d4;
+            --lavender-light: #e0d5e8;
+            --mint: #b8d4c8;
+            --peach: #ffd4b8;
+            --dark: #2c2416;
+            --text: #3a3228;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, 
+                var(--cream) 0%, 
+                var(--cream-dark) 25%,
+                var(--gold-light) 50%,
+                var(--lavender-light) 75%,
+                var(--rose) 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.9;
+            position: relative;
+        }
+
+        /* Efecto de textura de papel */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.05) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        /* Sistema de partículas mejorado */
+        .magic-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .star, .sparkle, .heart-float, .bubble {
+            position: absolute;
+            animation: floatMagic 20s infinite ease-in-out;
+        }
+
+        .star {
+            width: 8px;
+            height: 8px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            filter: drop-shadow(0 0 8px rgba(212, 165, 116, 0.8));
+        }
+
+        .sparkle {
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1), transparent);
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+
+        .heart-float {
+            font-size: 12px;
+            color: var(--rose);
+            text-shadow: 0 0 10px rgba(244, 167, 185, 0.6);
+        }
+
+        .bubble {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        @keyframes floatMagic {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(20px) rotate(45deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(-20px) rotate(315deg) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(40px) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti layer */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            top: -10px;
+            animation: confettiFall 4s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section Mejorado */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            z-index: 3;
+        }
+
+        .hero-ornament {
+            position: absolute;
+            font-size: clamp(100px, 15vw, 200px);
+            opacity: 0.08;
+            animation: rotateOrnament 30s linear infinite;
+        }
+
+        .hero-ornament.top-left { top: 10%; left: 10%; }
+        .hero-ornament.top-right { top: 10%; right: 10%; animation-direction: reverse; }
+        .hero-ornament.bottom-left { bottom: 10%; left: 10%; animation-direction: reverse; }
+        .hero-ornament.bottom-right { bottom: 10%; right: 10%; }
+
+        @keyframes rotateOrnament {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--gold);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-badge span {
+            font-family: 'Lora', serif;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--gold-dark);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 12vw, 8rem);
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.6s forwards;
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 .highlight {
+            display: block;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero .date {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--dark);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.9s forwards;
+            font-style: italic;
+            margin-top: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-decoration {
+            margin: 3rem 0;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 1.2s forwards;
+        }
+
+        .hero-decoration svg {
+            width: clamp(150px, 30vw, 300px);
+            height: auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 1.5s forwards, bounce 2s ease-in-out 3s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator::after {
+            content: '❋';
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* Contenedor de mensajes */
+        .messages-container {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        /* Introducción con decoración floral */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 6rem;
+            opacity: 0;
+            animation: fadeInScale 1.2s ease forwards;
+        }
+
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 3rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .intro-title::before,
+        .intro-title::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rose);
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .intro-title::before { left: -3rem; }
+        .intro-title::after { right: -3rem; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Divisor decorativo */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5rem 0;
+            gap: 1rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            max-width: 200px;
+        }
+
+        .divider-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        /* Tarjetas de mensajes mejoradas */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: clamp(2.5rem, 5vw, 4rem);
+            border-radius: 30px;
+            margin-bottom: 4rem;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(212, 165, 116, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .message-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Decoración de borde alternada */
+        .message-card:nth-child(odd) {
+            border-left: 6px solid var(--gold);
+        }
+
+        .message-card:nth-child(even) {
+            border-right: 6px solid var(--rose);
+        }
+
+        .message-card:nth-child(3n) {
+            border-left: none;
+            border-right: none;
+            border-top: 6px solid var(--lavender);
+        }
+
+        /* Comillas decorativas grandes */
+        .message-card::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 30px;
+            font-size: clamp(8rem, 15vw, 12rem);
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            opacity: 0.25;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        /* Patrón de fondo sutil */
+        .message-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .message-content {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+            line-height: 2;
+            color: var(--text);
+            margin-bottom: 2rem;
+            text-align: justify;
+            font-weight: 400;
+        }
+
+        .message-author {
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: var(--gold);
+            font-weight: 600;
+            font-style: italic;
+            position: relative;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 2px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .message-author::before {
+            content: '—';
+            margin-right: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Efecto hover mejorado */
+        .message-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.12),
+                0 0 0 1px rgba(212, 165, 116, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Mensaje final especial (tu frase) */
+        .final-message {
+            background: linear-gradient(135deg, 
+                rgba(212, 165, 116, 0.15) 0%,
+                rgba(244, 167, 185, 0.15) 50%,
+                rgba(200, 182, 212, 0.15) 100%);
+            backdrop-filter: blur(20px);
+            padding: clamp(3rem, 6vw, 5rem);
+            border-radius: 40px;
+            margin: 6rem 0 4rem 0;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.15),
+                0 0 0 2px rgba(255, 255, 255, 0.5),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            opacity: 0;
+            animation: fadeInScale 1.5s ease forwards;
+        }
+
+        .final-message::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 40px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--gold), var(--rose), var(--lavender));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .final-message-icon {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .final-message p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            line-height: 2.2;
+            color: var(--dark);
+            text-align: center;
+            font-weight: 500;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .final-message .author {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--gold-dark);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            font-style: normal;
+        }
+
+        /* Footer mejorado */
+        .footer {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(to top, 
+                rgba(212, 165, 116, 0.15), 
+                transparent);
+        }
+
+        .footer-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-heart {
+            font-size: 2.5rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .footer-heart:nth-child(1) {
+            color: var(--rose);
+            animation-delay: 0s;
+        }
+
+        .footer-heart:nth-child(2) {
+            color: var(--gold);
+            animation-delay: 0.3s;
+        }
+
+        .footer-heart:nth-child(3) {
+            color: var(--lavender);
+            animation-delay: 0.6s;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+
+        .footer-message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: var(--dark);
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .footer-wishes {
+            font-family: 'Lora', serif;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.8;
+        }
+
+        .footer-signature {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--gold-dark);
+            font-style: italic;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 90vh;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-ornament {
+                font-size: 80px;
+            }
+
+            .message-card {
+                padding: 2rem;
+                margin-bottom: 2.5rem;
+                border-radius: 20px;
+            }
+
+            .message-card::before {
+                font-size: 6rem;
+                top: -20px;
+                left: 15px;
+            }
+
+            .final-message {
+                padding: 2rem;
+                border-radius: 25px;
+            }
+
+            .intro-title::before,
+            .intro-title::after {
+                display: none;
+            }
+
+            .divider::before,
+            .divider::after {
+                max-width: 80px;
+            }
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sistema de partículas mágicas -->
+    <div class="magic-particles" id="magicParticles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-ornament top-left">❋</div>
+        <div class="hero-ornament top-right">✦</div>
+        <div class="hero-ornament bottom-left">✧</div>
+        <div class="hero-ornament bottom-right">❊</div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>Un Día Especial</span>
+            </div>
+            
+            <h1>
+                Feliz Cumpleaños
+                <span class="highlight">Alexandra</span>
+            </h1>
+            
+            <p class="date">Un nuevo año de magia y luz ✨</p>
+            
+            <div class="hero-decoration">
+                <svg viewBox="0 0 300 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 25 Q 75 5, 150 25 T 290 25" stroke="#d4a574" stroke-width="2" fill="none" opacity="0.6"/>
+                    <circle cx="150" cy="25" r="4" fill="#f4a7b9"/>
+                    <circle cx="75" cy="15" r="3" fill="#c8b6d4"/>
+                    <circle cx="225" cy="15" r="3" fill="#c8b6d4"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Comienza la magia</span>
+        </div>
+    </section>
+
+    <!-- Contenedor de mensajes -->
+    <div class="messages-container">
+        
+        <!-- Introducción -->
+        <div class="intro-section">
+            <h2 class="intro-title">Palabras del Corazón</h2>
+        </div>
+
+        <!-- Mensaje de Cesar -->
+        <div class="message-card">
+            <div class="message-content">
+                Mientras estaba estudiando me encontré con una teoría que dice que una vez que dos partículas se encuentran 
+                no importa si se separan o siguen juntas, porque lo que le pasa a una resuena en la otra, tú, yo y el grupo 
+                somos como esas partículas. Y quiero agradecer por haberte encontrado en el camino, y en un momento en el que 
+                yo era vulnerable, Alexandra, gracias por existir, porque la verdad no me imagino un mundo en el que tú locura, 
+                tu risa y tu gran capacidad para hacerme bullying no exista. Feliz cumpleaños Alex, te adoro.
+            </div>
+            <div class="message-author">Cesar</div>
+        </div>
+
+        <!-- Mensaje de Nay -->
+        <div class="message-card">
+            <div class="message-content">
+                Hay historias que, por más que cambien los caminos, siguen guardando un eco suave. La nuestra tomó formas raras, 
+                sí, pero aún conservo con cariño los buenos recuerdos: las risas en tu casa, los videos improvisados y todas esas 
+                historias que se fueron quedando pegadas a los años. Entendí que hay personas que se vuelven parte del paisaje, 
+                incluso cuando cambian las estaciones. Lo nuestro tuvo luces y sombras, pero también momentos que todavía brillan 
+                cuando los miro de lejos. Que este nuevo año te encuentre igual de guapa, audaz y con ese aura tuya que nadie puede 
+                imitar. Feliz cumpleaños.
+            </div>
+            <div class="message-author">Nay</div>
+        </div>
+
+        <!-- Mensaje de Will -->
+        <div class="message-card">
+            <div class="message-content">
+                Siempre me ha intrigado el efecto mariposa: cómo algo mínimo puede transformar una vida. Y pensar que todo lo nuestro 
+                empezó con la pregunta más random del mundo: "¿existe el jamón redondo?". Ese detalle abrió paso a más de seis años 
+                de salidas inesperadas, karaokes legendarios, música, risas, lágrimas y un montón de historias que aún seguimos sumando. 
+                Gracias a ti terminé en este grupo tan único (la integrante de la quinta temporada) y de verdad, me hace feliz. Con 
+                ustedes encontré un lugar donde puedo ser yo, donde gané confianza… y donde nació mi vicio por los karaokes (y las 
+                bebidas, jijiji). Es increíble cómo una anécdota tan pequeña creó un lazo tan grande. Si pudiera repetir todo, no 
+                cambiaría nada. Que tengas un cumpleaños hermoso, rodeada de gente que te quiere. Que este año te acerque a tus metas 
+                y te regale más momentos inesperados. Y recuerda que tienes personas que te apreciamos muchísimo. ¡Feliz cumpleaños, Ale!
+            </div>
+            <div class="message-author">Will</div>
+        </div>
+
+        <div class="divider">
+            <span class="divider-icon">❋</span>
+        </div>
+
+        <!-- Mensaje de Jesús -->
+        <div class="message-card">
+            <div class="message-content">
+                El ser humano necesita socializar para sobrevivir, somos, cada quién, un mundo de experiencias distintas para cada 
+                persona. En un mundo donde cada quien es libre de expresarse y comunicarse como desee. Solamente me queda agradecer 
+                la casualidad de haber formado una amistad como la que tenemos. Con mucho cariño te deseo un feliz cumpleaños y espero 
+                que disfrutes de tu día, es tuyo y de nadie más.
+            </div>
+            <div class="message-author">Jesús</div>
+        </div>
+
+        <!-- Mensaje de Luis -->
+        <div class="message-card">
+            <div class="message-content">
+                Cómo la tercera ley de Newton que establece: "Toda acción le corresponde una reacción igual pero en sentido contrario". 
+                Tus acciones conmigo y con todos nosotros siempre han sido de corazón, has estado presente en la mayoría de nuestras 
+                historias y has dejado huellas imborrables en cada uno de nosotros y no obstante nos has dejado muchas enseñanzas, como 
+                ser siempre radiante y mantener una sonrisa deslumbrante que a pesar de cada dificultad logras esconder lo que hay detrás, 
+                lo que guardas y callas para no hacernos preocupar a pesar que al final logras desahogarte a tu forma tan única y 
+                maravillosa para que nos mantengamos unidos en cada reunión. Por eso digo que todas tus buenas acciones han cautivado 
+                en nosotros una reacción y queremos demostrártela. Muchas cosas he guardado con mucho cariño y atesorado en mis memorias. 
+                Te defino como alguien muy fuerte, espléndida y elocuente sin entrar en muchos detalles jaja. Nuestra historia a los 
+                comienzos fue algo extraña, con sus momentos agradables y otros no tanto, pero eso nunca quitará el hecho de lo gran 
+                agradecido que estoy de haberte conocido, cada recuerdo contigo es y será invaluable. Que tengas un maravilloso día, 
+                como ya lo es ahora!
+            </div>
+            <div class="message-author">Luis</div>
+        </div>
+
+        <div class="divider">
+            <span class="divider-icon">✦</span>
+        </div>
+
+        <!-- Mensaje de Angel -->
+        <div class="message-card">
+            <div class="message-content">
+                Feliz cumpleaños aleeee, si tuviera que resumir mi vida, tú estarías en cada capítulo importante. Es increíble pensar 
+                que has estado ahí viéndome crecer desde el primer día. No solo lo has visto, sino que has vivido muchos momentos 
+                conmigo y con nosotros. Gracias por ser como eres conmigo, no creerás cuánto te quiero :P Te deseo un día lleno de 
+                risas y de todo lo bueno que mereces, espero celebrarlo contigo 🍺 Te quiero con todo mi corazón.
+            </div>
+            <div class="message-author">Angel 😝</div>
+        </div>
+
+        <div class="divider">
+            <span class="divider-icon">✧</span>
+        </div>
+
+        <!-- TU MENSAJE ESPECIAL AL FINAL -->
+        <div class="final-message">
+            <div class="final-message-icon">✨ 💫 ✨</div>
+            <p>
+                Mientras creaba esto, comprendí algo hermoso: hay alguien en este mundo que es profundamente amada. 
+                Amada por quien es en esencia, por esa personalidad extraordinaria que ilumina cada espacio donde está, 
+                y sobre todo, amada infinitamente por amigos que entregarían el universo entero por verla sonreír 
+                cada día de su vida.
+            </p>
+            <p class="author">— Un desconocido en algún lugar de Colombia 🇨🇴</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-hearts">
+            <span class="footer-heart">♥</span>
+            <span class="footer-heart">♥</span>
+            <span class="footer-heart">♥</span>
+        </div>
+        
+        <p class="footer-message">
+            Que este nuevo año de vida...
+        </p>
+        
+        <p class="footer-wishes">
+            Te traiga sonrisas infinitas, aventuras memorables, sueños cumplidos y momentos 
+            mágicos junto a quienes te aman. Que cada día brille con tu luz única y especial.
+        </p>
+        
+        <div class="divider">
+            <span class="divider-icon">❊</span>
+        </div>
+        
+        <p class="footer-signature">
+            Con todo el amor del mundo, de quienes tienen el privilegio de conocerte 💝
+        </p>
+    </footer>
+
+    <script>
+        // Sistema de partículas mágicas mejorado
+        const magicContainer = document.getElementById('magicParticles');
+        
+        function createParticle(type) {
+            const particle = document.createElement('div');
+            particle.className = type;
+            
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+            
+            if (type === 'heart-float') {
+                particle.textContent = ['♥', '♡', '❤'][Math.floor(Math.random() * 3)];
+            }
+            
+            return particle;
+        }
+
+        // Crear diferentes tipos de partículas
+        for (let i = 0; i < 20; i++) magicContainer.appendChild(createParticle('star'));
+        for (let i = 0; i < 30; i++) magicContainer.appendChild(createParticle('sparkle'));
+        for (let i = 0; i < 15; i++) magicContainer.appendChild(createParticle('heart-float'));
+        for (let i = 0; i < 10; i++) magicContainer.appendChild(createParticle('bubble'));
+
+        // Confetti al cargar
+        function createConfetti() {
+            const colors = ['#d4a574', '#f4a7b9', '#c8b6d4', '#b8d4c8', '#ffd4b8'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 7000);
+            }
+        }
+
+        // Lanzar confetti al cargar
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 500);
+        });
+
+        // Observador de scroll para animaciones
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.message-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Smooth scroll para el indicador
+        document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+            document.querySelector('.messages-container').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Efecto parallax suave en scroll
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const ornaments = document.querySelectorAll('.hero-ornament');
+                    ornaments.forEach((ornament, i) => {
+                        const speed = 0.3 + (i * 0.1);
+                        ornament.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.05}deg)`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Crear más confetti al hacer scroll hasta el final
+        let confettiTriggered = false;
+        window.addEventListener('scroll', () => {
+            if (!confettiTriggered && 
+                (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 500) {
+                createConfetti();
+                confettiTriggered = true;
+            }
+        });
+    </script>
+</body>
+</html>
